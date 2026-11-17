@@ -23,7 +23,7 @@ différents moteurs de jeu:
 - renpy: spécialisé dans les visual novel
 - twine, ink, yarn: spécialisés dans la fiction interactive, prévus pour un export basique ou une intégration dans un autre moteur de jeu.
 
-Exercice 1: 
+**Exercice 1:**
 - choisissez un jeu que vous aimez bien (si vous n'avez pas d'idée, vous pouvez demander à la personne assise à côté de vous, mais c'est mieux si vous connaissez le jeu)
 - trouvez une vidéo de gameplay du jeu
 - décomposez les instructions / interactions qui composent le jeu (condition > action; ou: quand/si il se passe ça, alors faire ça)
@@ -44,16 +44,40 @@ Exercice 1:
 - rogue-like: génération aléatoire de niveaux
 - jeu de construction: gestion des emplacements sur une grille
 
-## 4) aperçu de l'interface de Godot
-- lancer Godot 4 (un projet complet)
-- onglet Scène
-  - sous-scènes
-  - hiérarchie noeux (nodes), script, sous-nodes
-- onglet Système de fichiers (ajouter un dossier et voir la correspondance avec le système de fichiers de l'ordinateur)
-- inspecteur (CanvasItem > Visibility > modulate; Node > Process > Mode; CollisionObject2D > Collision > Layer & Mask; variables exportées)
-- Signaux et Groupes
-- passer d'une scène à l'autre (onglets 2D/3D/Script/AssetLib, onglets horizontaux, onglets scripts verticaux, onglet Scène)
-- types de fichiers:
+**Exercice 2:** quels sont les éléments qu'il faudra implémenter dans un platformer?
+
+## 4) platformers
+### a) exemple de platformers 2D
+- Super Mario Bros (1985): https://youtu.be/rLl9XBg7wSs?t=12
+- owlboy (2016): https://en.wikipedia.org/wiki/Owlboy
+- céleste (2018): https://youtu.be/HqL2XkPnZes?t=169
+- supertux (2003-2026, open source): https://www.supertux.org/
+etc.
+
+### b) éléments d'un platformer
+- image
+- mouvement du personnage et commandes du joueur
+- animation
+- collision avec le décor (option montrer les colliders)
+- interaction avec les ennemis
+- son
+- sauvegarde
+
+## 5) aperçu de l'interface de Godot
+- onglet Scène (haut gauche)
+  - On peut inclure une scène (un fichier .tscn) dans une autre scène
+  - on y voit la hiérarchie noeux (nodes), s'ils ont des scripts, et/ou des nodes enfant
+- onglet Système de fichiers (bas gauche) (les changements de fichiers/dossiers qu'on y fait sont aussi visibles dansc le système de fichiers de l'ordinateur, et inversement)
+- inspecteur (droite) 
+  - paramètres intéressants: 
+    - CanvasItem > Visibility > modulate (changer toute la couleur d'une node d'un coup, y compris par script
+    - Node > Process > Mode (pour désactiver temporairement la physique)
+    - CollisionObject2D > Collision > Layer & Mask (pour permettre à certains objects de ne pas en toucher certains autres)
+    - variables exportées: c'est aussi dans l'inspecteur qu'on les voit (des variables spécifiquement notée dans le script comme devant être visibles dans l'inspecteur)
+- vue centrale (milieu) on peut passer d'une vue à l'autre en utilisant les onglets 2D / 3D / Script / Game / AssetStore (dans ce jeu on n'utilisera que les onglets 2D, pour voir ce qu'on fait, et Script, pour écrire nos scripts)
+- types de fichiers principaux:
  - .gd: script godot
  - .tscn: scène
- - .tres: ressource
+ - .tres: ressource (animation, paramètres de tilemap, etc.)
+ 
+ Note: je vous conseille fortement d'utiliser la version anglaise de godot (la traduction française est imparfaite, et il y a plus de doc en anglais)

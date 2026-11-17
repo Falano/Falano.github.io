@@ -13,7 +13,7 @@ topnav: topnav_P8_MoteursJeu
 # 0. Menu
 
 L'adresse de ce cours: 
-<https://falano.github.io/cours/introduction_moteurs_jeu/menu.html>
+<https://falano.github.io/godot>
 
 Mon email: noemie. scherer (at) gmail. com
 
