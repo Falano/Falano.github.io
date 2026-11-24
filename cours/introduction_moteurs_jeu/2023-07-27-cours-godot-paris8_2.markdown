@@ -6,7 +6,7 @@ permalink: /cours/introduction_moteurs_jeu/joueur.html
 topnav: topnav_P8_MoteursJeu
 ---
 
-# 2. Mouvement du joueur
+# II. Mouvement du joueur
 
 note: si vous êtes sur un mac, vous n'avez pas de touche "controle" sur votre clavier. Je vais parfois vous parler de raccourcis claviers qui utilisent la touche controle. Regardez maintenant à quelle touche ça correspond sur un mac ("pomme" peut-être?) et dès que je dis "controle" traduisez en "pomme".
 
@@ -14,9 +14,10 @@ note: si vous êtes sur un mac, vous n'avez pas de touche "controle" sur votre c
 ## 1) Script de mouvement très simple (sans physique)
 
 ### a) Mettre une image dans le jeu
+- Note: voir [vidéo](https://youtu.be/YHrTdQoo_LE) pour l'interface graphique de ce qui suit
 - se mettre en vue "2D" (en haut au milieu) (pour l'interface de godot voir la fin de la page précédente)
 - On veut créer une scène 2D: dans l'onglet Scène on clique sur "2D Scene" Pour créer une node de type "Node 2D"
-- créer une node de type "Sprite 2D" (onglet Scene, bouton "+" en haut à gauche)
+- créer une node de type "Sprite 2D" (onglet Scene, bouton "+" en haut à gauche); pour choisir le type de sprite soit on tape son nom dans la barre de recherche en haut soit on choisit parmi la liste.
 - la nouvelle node est enfant de la Node2D précédente
 - prendre l'image "icon.svg" (ou une autre) dans l'onglet FileSystem / Système de fichiers et le cliquer-glisser dans l'onglet Inspecteur dans Sprite2D > Texture (dans le champ où il y a écrit Empty / vide.
 - on peut renommer un noeud / node en double-cliquant dessus dans l'onglet Scene
@@ -24,8 +25,9 @@ note: si vous êtes sur un mac, vous n'avez pas de touche "controle" sur votre c
 
 ### b) ajouter un script à l'image
 - dans l'onglet Scene, ajouter à la Sprite2D un script (sélectionner la Sprite2D, cliquer sur le symbole de parchemin/feuille avec un "+" vert, dans le coin haut droite de l'onglet Scene
+- fin de ce que montre la vidéo
 - lui donner un nom et un emplacement ("res://" est le dossier dans lequel il y a le projet; vous pouvez par exemple appeler le script "res://perso.gd", ce qui le placera à la racine du projet, mais je vous encourage à créer des dossiers pour vous y retrouver; alternativement, cliquer sur l'icône de dossier pour pouvoir se déplacer dans l'architecture) et valider;
-- dans l'onglet Scène, le nom de la node "Sprite 2D", à qui on vient d'ajouter un script, a maintenant un icône de fuille à sa droite, qui indique qu'un script lui est attaché. Cliquer sur cet icone permet d'ouvrir le script.
+- dans l'onglet Scène, le nom de la node "Sprite 2D", à qui on vient d'ajouter un script, a maintenant un icône de feuille à sa droite, qui indique qu'un script lui est attaché. Cliquer sur cet icone permet d'ouvrir le script.
 - note: si on veut enlever un script, sélectionner le noeud qui porte ce script et cliquer sur l'icône de feuille qui a maintenant une croix rouge (en haut à droite de l'onglet Scene)
 
 ### c) le contenu du script

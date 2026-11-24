@@ -15,6 +15,10 @@ topnav:
       url: joueur.html
       output: web
 
+    - title: Graphismes
+      url: graphismes.html
+      output: web
+
     - title: Annexes
       url: annexes.html
       output: web
