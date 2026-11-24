@@ -68,6 +68,7 @@ if Input.is_action_just_pressed("ui_down"):
 ### d. Script pour une animation de mouvement
 **Exercice:** comment faire pour que le personnage utilise l'animation de course quand il bouge à droite et à gauche et utilise l'animation de "idle" quand il ne bouge pas/quand le joueur ne lui demande pas de bouger?
 
+- Note: ```flip\_h``` (donc si la variable désignant votre AnimationPlayer s'appelle anim, du coup ```anim.flip\_h```) permet de transformer l'image en miroir. C'est un booléen, s'il est ```false``` l'ordinateur affiche l'image d'origine, s'il est ```true``` il affiche l'image inversée.
 
 ## 2. Audio
 ### a. Jouer un son
