@@ -68,30 +68,30 @@ if Input.is_action_just_pressed("ui_down"):
 ### d. Script pour une animation de mouvement
 **Exercice:** comment faire pour que le personnage utilise l'animation de course quand il bouge à droite et à gauche et utilise l'animation de "idle" quand il ne bouge pas/quand le joueur ne lui demande pas de bouger?
 
-- Note: ```flip\_h``` (donc si la variable désignant votre AnimationPlayer s'appelle anim, du coup ```anim.flip\_h```) permet de transformer l'image en miroir. C'est un booléen, s'il est ```false``` l'ordinateur affiche l'image d'origine, s'il est ```true``` il affiche l'image inversée.
+- Note: `flip_h` (donc si la variable désignant votre AnimationPlayer s'appelle anim, du coup `anim.flip_h`) permet de transformer l'image en miroir. C'est un booléen, s'il est `false` l'ordinateur affiche l'image d'origine, s'il est `true` il affiche l'image inversée.
 
 ## 2. Audio
 ### a. Jouer un son
 - la node AudioStreamPlayer permet de jouer des sons
--- la node AudioStreamPlayer2D est identique mais le volume du son dépendra de sa distance par rapport au centre de la caméra active, ou par rapport à l'AudioListener2D actif
--- dans le code, utiliser:
---- la variable stream ou la fonction setStream() pour choisir l'audio (si un audio est en train de jouer, il se mettra en pause),
---- la fonction play() pour lancer l'audio
---- la fonction stop() pour arrêter l'audio
---- la fonction is_playing() pour savoir si un audio est en train de jouer
+- la node AudioStreamPlayer2D est identique mais le volume du son dépendra de sa distance par rapport au centre de la caméra active, ou par rapport à l'AudioListener2D actif
+- dans le code, utiliser:
+- la variable stream ou la fonction setStream() pour choisir l'audio (si un audio est en train de jouer, il se mettra en pause),
+- la fonction play() pour lancer l'audio
+- la fonction stop() pour arrêter l'audio
+- la fonction is_playing() pour savoir si un audio est en train de jouer
 - un son peut boucler ou non. Pour une musique d'arrière-plan de niveau, on voudra généralement qu'elle boucle.
 - Options de l'inspecteur de l'AudioStreamPlayer:
--- Playing: si On, le son est joué dans l'éditeur. Très utile pour tester quand on modifie le son (par exemple le volume, ou si on ajoute un effet). Par défaut passe en Off quand a fini avec le stream actuel (sauf si Looping (et le bouton On à sa droite) est On).
--- Autoplay: jouera au début de la scène quand on lance le jeu.
--- Max Polyphony: permet que cet AudioStreamPlayer puisse jouer plusieurs sons à la fois. Si c'est inutile, le laisser à 1: essayer de jouer un nouveau son coupera et remplacera le son actuel. Si par exemple c'est le joueur, et que vous avez prévu d'avoir potentiellement plusieurs sons en même temps (bruits de pas rapides, bruit d'attaque, bruit de blessure), vous pouvez le monter à 2 ou 3 en fonction de vos besoins. Le mettre trop haut sur trop de nodes différentes serait inutilement lourd pour l'ordi.
+- Playing: si On, le son est joué dans l'éditeur. Très utile pour tester quand on modifie le son (par exemple le volume, ou si on ajoute un effet). Par défaut passe en Off quand a fini avec le stream actuel (sauf si Looping (et le bouton On à sa droite) est On).
+- Autoplay: jouera au début de la scène quand on lance le jeu.
+- Max Polyphony: permet que cet AudioStreamPlayer puisse jouer plusieurs sons à la fois. Si c'est inutile, le laisser à 1: essayer de jouer un nouveau son coupera et remplacera le son actuel. Si par exemple c'est le joueur, et que vous avez prévu d'avoir potentiellement plusieurs sons en même temps (bruits de pas rapides, bruit d'attaque, bruit de blessure), vous pouvez le monter à 2 ou 3 en fonction de vos besoins. Le mettre trop haut sur trop de nodes différentes serait inutilement lourd pour l'ordi.
 
 ### b. les Bus
 - le Bus.
 - le bus c'est ce qui contient un groupe de sons pour appliquer le même effet à tous.
--- tous les sons appartiennent à un Bus. Tous les Bus à part Master ont un Bus parent; Master est donc le parent de tous les sons (par exemple si on veut diminuer le son du jeu, on bassera le volume de Master; si on veut ne diminuer que les bruitages, il faut un bus Bruitages - et dire à tous les bruitages qu'ils appartiennent à ce Bus)
--- les Bus sont dans l'onglet Audio, en bas  (là où il y a les sprites d'animation, par exemple, ou les résultats de print() )
--- on peut ajouter des effets audio aux Bus (réverbération, modifier une certaine fréquence de son, changer la hauteur du son, etc.)
--- si on clique sur le nom de l'audio dans le Bus, on ouvre dans l'Inspecteur ses options.
+- tous les sons appartiennent à un Bus. Tous les Bus à part Master ont un Bus parent; Master est donc le parent de tous les sons (par exemple si on veut diminuer le son du jeu, on bassera le volume de Master; si on veut ne diminuer que les bruitages, il faut un bus Bruitages - et dire à tous les bruitages qu'ils appartiennent à ce Bus)
+- les Bus sont dans l'onglet Audio, en bas  (là où il y a les sprites d'animation, par exemple, ou les résultats de print() )
+- on peut ajouter des effets audio aux Bus (réverbération, modifier une certaine fréquence de son, changer la hauteur du son, etc.)
+- si on clique sur le nom de l'audio dans le Bus, on ouvre dans l'Inspecteur ses options.
 ### c. Options/Filtres sonores
 - Reverb c'est la réverbération (effet cathédrale, cave, etc.)
 - LowPassFilter ça étouffe le son (plus cutoff Hz est bas, plus les aigus sont filtrés; resonance ça a l'air d'être le volume; comme si on était sous l'eau ou à l'extérieur de la pièce d'où provient le son)
