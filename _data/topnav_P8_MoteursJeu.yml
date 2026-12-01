@@ -19,6 +19,10 @@ topnav:
       url: graphismes.html
       output: web
 
+    - title: Ennemis
+      url: ennemis.html
+      output: web
+
     - title: Annexes
       url: annexes.html
       output: web
